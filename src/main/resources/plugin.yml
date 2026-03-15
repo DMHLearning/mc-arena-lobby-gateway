@@ -1,0 +1,17 @@
+name: arena-lobby-gateway
+version: '1.0.0'
+main: dev.denismasterherobrine.finale.arenalobbygateway.ArenaLobbyGateway
+api-version: '1.21'
+load: STARTUP
+authors: [ DenisMasterHerobrine ]
+
+commands:
+  arena:
+    description: "Открыть меню выбора арены"
+    usage: "/arena"
+    permission: arena.join
+
+permissions:
+  arena.join:
+    description: "Разрешает открыть меню арены"
+    default: true
