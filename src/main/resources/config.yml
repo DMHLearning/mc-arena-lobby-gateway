@@ -1,0 +1,8 @@
+presets:
+  - id: "arena"
+    display-name: "Соло Арена"
+    mode: "arena"
+    icon: IRON_SWORD
+    lore:
+      - "§7Один против всех"
+      - "§7Испытай свои силы"
