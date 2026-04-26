@@ -6,3 +6,10 @@ presets:
     lore:
       - "§7Один против всех"
       - "§7Испытай свои силы"
+
+# HTTP relay that accepts PAUSE_NEW_SESSIONS / RESUME_SESSIONS from arena-bridge.
+supervisor-relay:
+  enabled: false
+  bind-host: "127.0.0.1"
+  port: 9848
+  bearer-token: ""

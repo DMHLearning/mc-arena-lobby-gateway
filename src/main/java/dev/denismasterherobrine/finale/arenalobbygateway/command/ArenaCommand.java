@@ -1,6 +1,7 @@
 package dev.denismasterherobrine.finale.arenalobbygateway.command;
 
 import dev.denismasterherobrine.finale.arenalobbygateway.gui.ArenaPresetGui;
+import dev.denismasterherobrine.finale.arenalobbygateway.queue.QueueAdmissionGate;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -13,9 +14,11 @@ import org.bukkit.entity.Player;
 public class ArenaCommand implements CommandExecutor {
 
     private final ArenaPresetGui gui;
+    private final QueueAdmissionGate gate;
 
-    public ArenaCommand(ArenaPresetGui gui) {
+    public ArenaCommand(ArenaPresetGui gui, QueueAdmissionGate gate) {
         this.gui = gui;
+        this.gate = gate;
     }
 
     @Override
@@ -27,6 +30,11 @@ public class ArenaCommand implements CommandExecutor {
 
         if (!player.hasPermission("arena.join")) {
             player.sendMessage("§cУ вас нет прав для использования этой команды.");
+            return true;
+        }
+
+        if (gate != null && !gate.isOpen()) {
+            player.sendMessage("§6[Арена] §cНовые сессии временно приостановлены оператором. Попробуйте позже.");
             return true;
         }
 

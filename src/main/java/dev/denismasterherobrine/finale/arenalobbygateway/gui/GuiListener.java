@@ -30,16 +30,26 @@ public class GuiListener implements Listener {
         this.gui = gui;
     }
 
+    private static volatile boolean CHAOS_THROW_ON_CLICK = false;
+
+    /** Chaos hook: when true, every click in the arena GUI raises NullPointerException. */
+    public static void setChaosThrowOnClick(boolean value) {
+        CHAOS_THROW_ON_CLICK = value;
+    }
+
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
-        // Check if this is our GUI by matching the title
         String title = PlainTextComponentSerializer.plainText()
                 .serialize(event.getView().title());
         if (!ArenaPresetGui.TITLE.equals(title)) return;
 
         event.setCancelled(true);
+
+        if (CHAOS_THROW_ON_CLICK) {
+            throw new NullPointerException("chaos: GUI listener fault");
+        }
 
         if (event.getCurrentItem() == null) return;
         ItemMeta meta = event.getCurrentItem().getItemMeta();
@@ -75,9 +85,11 @@ public class GuiListener implements Listener {
             queueState.dequeue(player.getUniqueId());
         }
 
-        // Join new queue
-        messenger.sendJoinQueue(player, matched.mode());
-        queueState.enqueue(player.getUniqueId(), matched.mode());
-        player.sendMessage("§6[Арена] §aВы встали в очередь: §f" + matched.displayName());
+        if (messenger.sendJoinQueue(player, matched.mode())) {
+            queueState.enqueue(player.getUniqueId(), matched.mode());
+            player.sendMessage("§6[Арена] §aВы встали в очередь: §f" + matched.displayName());
+        } else {
+            player.sendMessage("§6[Арена] §cНовые сессии временно приостановлены. Попробуйте позже.");
+        }
     }
 }
